@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunnybrook Garden — a tiny gardening game</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header>
+  <div class="brand">🌱 <b>Sunnybrook Garden</b> <span class="tag">a tiny gardening game</span></div>
+  <div class="stats">
+    <span id="coins" class="pill">🪙 30</span>
+    <span id="day" class="pill">Day 1</span>
+    <span id="season-tag" class="pill">Spring</span>
+    <span class="goal-wrap"><span id="goal">Goal: 0/150🪙 by Day 30</span><span class="goal-bar"><span id="goal-fill"></span></span><span id="goal-note"></span></span>
+  </div>
+  <div class="header-btns">
+    <button id="mute">🔊 Sound</button>
+    <button id="help-btn">How to play</button>
+  </div>
+</header>
+
+<main>
+  <aside id="left">
+    <section>
+      <h2>🧰 Tools <span class="hint">keys 1–4</span></h2>
+      <div id="tools"></div>
+      <div id="hand"></div>
+    </section>
+    <section class="shop-sec">
+      <h2>🌱 Seed shop <span class="hint">click a row to plant it</span></h2>
+      <div id="shop"></div>
+    </section>
+    <button id="end-day">🌙 End Day <kbd>Space</kbd></button>
+  </aside>
+
+  <section id="center">
+    <div id="canvas-wrap"><canvas id="garden"></canvas></div>
+    <div id="status">Pick a tool, then click a bed.</div>
+  </section>
+
+  <aside id="right">
+    <section>
+      <h2>🗓️ Season calendar</h2>
+      <div id="season-now">Spring · Day 1 of 10</div>
+      <div id="season-blurb"></div>
+      <div id="calendar"></div>
+    </section>
+    <section>
+      <h2>🧺 Harvest shelf</h2>
+      <div id="harvest"></div>
+    </section>
+    <section>
+      <h2>📖 Garden log</h2>
+      <div id="log"></div>
+    </section>
+  </aside>
+</main>
+
+<footer>
+  <span><b>1–4</b> tools · <b>Q W E R T Y</b> pick a seed · <b>Space</b> end day · <b>M</b> mute</span>
+  <span>Watered soil grows crops overnight. Ripe crops glow gold — pick them within 3 days or they wilt.</span>
+</footer>
+
+<div id="day-card" class="overlay hidden"><div id="day-card-body" class="card"></div></div>
+
+<div id="help" class="overlay hidden">
+  <div class="card">
+    <h2>How to play Sunnybrook Garden</h2>
+    <ol>
+      <li><b>Plant:</b> pick the Seed Pouch (1), choose a seed in the shop, click an empty bed.</li>
+      <li><b>Water:</b> pick the Watering Can (2) and click a planted bed. Wet soil grows the crop overnight; soaked soil (💧💧) is the only thing that grows a crop out of season.</li>
+      <li><b>Harvest:</b> ripe crops glow gold. Pick the Harvest Hand (3) and click them for coins.</li>
+      <li><b>End the day</b> (Space) to grow everything you watered. A ripe crop left 3 days wilts — clear it with the Shovel (4).</li>
+      <li><b>Goal:</b> earn 150 coins by the end of Autumn (Day 30). Slow pumpkins pay best; fast lettuce pays now. Buy seeds with your coins and mind the seasons.</li>
+    </ol>
+    <button id="help-close">Got it →</button>
+  </div>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

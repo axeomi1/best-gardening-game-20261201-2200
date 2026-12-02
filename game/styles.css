@@ -1,0 +1,298 @@
+/* styles.css — Sunnybrook Garden's look. One job: a tidy, warm interface
+   that leaves the beds as the hero. System fonts only, no network. */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: #f6efe0;
+  color: #3d2f1d;
+}
+
+body { display: flex; flex-direction: column; }
+
+/* ---------- header ---------- */
+header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 16px;
+  background: #2f6b33;
+  color: #fff;
+  flex: 0 0 auto;
+}
+
+.brand { font-size: 20px; white-space: nowrap; }
+.brand .tag { font-size: 12px; font-weight: 400; opacity: 0.8; }
+
+.stats { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; }
+.pill {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-weight: 600;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.goal-wrap { display: flex; align-items: center; gap: 8px; font-size: 13px; min-width: 0; }
+#goal { white-space: nowrap; }
+.goal-bar {
+  width: 110px;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 4px;
+  overflow: hidden;
+  flex: 0 0 auto;
+}
+#goal-fill { display: block; height: 100%; width: 0; background: #ffd94d; }
+#goal-note { opacity: 0.85; white-space: nowrap; }
+
+.header-btns { display: flex; gap: 8px; }
+header button, .card button {
+  background: #ffd94d;
+  border: none;
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-weight: 700;
+  color: #3d2f1d;
+  cursor: pointer;
+  font-size: 13px;
+}
+header button:hover, .card button:hover { background: #ffe27a; }
+
+/* ---------- layout ---------- */
+main {
+  display: flex;
+  gap: 8px;
+  padding: 8px 12px;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+aside {
+  width: 248px;
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+#center {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+#canvas-wrap {
+  flex: 1 1 auto;
+  min-height: 0;
+  background: #fdf6e3;
+  border: 3px solid #a9743f;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(61, 47, 29, 0.18);
+}
+#garden { display: block; }
+
+#status {
+  flex: 0 0 auto;
+  background: #fff8e1;
+  border: 1px solid #e8d9ae;
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-size: 14px;
+}
+
+section {
+  background: #fffdf6;
+  border: 1px solid #e8d9ae;
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+
+h2 { font-size: 14px; margin: 0 0 6px; }
+.hint { font-size: 11px; font-weight: 400; color: #8a7a5a; }
+
+/* ---------- tools ---------- */
+#tools { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.tool {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 6px 4px 5px;
+  border: 2px solid #d8c9a3;
+  border-radius: 9px;
+  background: #fff;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  color: #3d2f1d;
+}
+.tool svg { width: 22px; height: 22px; }
+.tool kbd {
+  font-size: 10px;
+  background: #f0e6cc;
+  border-radius: 4px;
+  padding: 0 5px;
+  color: #8a7a5a;
+}
+.tool.active { border-color: #2f6b33; background: #e8f5d8; box-shadow: 0 0 0 2px #2f6b3355; }
+
+#hand {
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #e8f5d8;
+  border: 1px dashed #7cc24a;
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 13px;
+}
+#hand svg { width: 24px; height: 24px; }
+
+/* ---------- seed shop ---------- */
+.shop-sec { flex: 1 1 auto; }
+#shop { display: flex; flex-direction: column; gap: 6px; }
+.seed-row {
+  display: grid;
+  grid-template-columns: 24px 1fr auto;
+  grid-template-rows: auto auto;
+  gap: 0 6px;
+  align-items: center;
+  border: 1px solid #eee0bd;
+  border-radius: 8px;
+  padding: 3px 8px;
+  cursor: pointer;
+  background: #fff;
+}
+.seed-row:hover { border-color: #7cc24a; }
+.seed-icon { font-size: 18px; grid-row: span 2; text-align: center; }
+.seed-name { font-weight: 700; font-size: 12px; }
+.seed-name em { display: block; font-weight: 400; font-style: normal; font-size: 10px; color: #8a7a5a; line-height: 1.25; }
+.seed-meta { grid-column: 2; font-size: 10px; color: #6b5a3a; }
+.seed-count { grid-column: 3; grid-row: 1; font-weight: 700; font-size: 13px; text-align: right; }
+.seed-actions { grid-column: 3; grid-row: 2; display: flex; gap: 4px; }
+.seed-row .buy, .seed-row .pick {
+  border: none;
+  border-radius: 6px;
+  padding: 3px 5px;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.seed-row .buy { background: #ffd94d; color: #3d2f1d; }
+.seed-row .buy:disabled { background: #e8e0cc; color: #a99e83; cursor: default; }
+.seed-row .pick { background: #e8f5d8; color: #2f6b33; }
+.seed-row .pick.active { background: #2f6b33; color: #fff; }
+
+#end-day {
+  border: none;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 16px;
+  font-weight: 800;
+  background: #2f4a6b;
+  color: #fff;
+  cursor: pointer;
+}
+#end-day:hover { background: #3a5a82; }
+#end-day kbd {
+  font-size: 11px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  padding: 1px 6px;
+}
+
+/* ---------- calendar ---------- */
+#season-now { font-weight: 800; font-size: 15px; }
+#season-blurb { font-size: 12px; color: #8a7a5a; margin: 2px 0 8px; }
+#calendar {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 3px;
+}
+.cal-season {
+  grid-column: span 10;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--sc, #333);
+  border-bottom: 2px solid var(--sc, #333);
+  margin-top: 5px;
+  padding-bottom: 1px;
+}
+.cal-season:first-child { margin-top: 0; }
+.cal-day {
+  text-align: center;
+  font-size: 11px;
+  padding: 3px 0;
+  background: #f3ead2;
+  border-radius: 4px;
+  color: #6b5a3a;
+}
+.cal-day.past { opacity: 0.45; }
+.cal-day.today {
+  background: #2f6b33;
+  color: #fff;
+  font-weight: 800;
+  box-shadow: 0 0 0 2px #ffd94d;
+}
+
+/* ---------- harvest + log ---------- */
+#harvest .empty, #log { font-size: 12px; color: #6b5a3a; }
+.harvest-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 13px;
+  padding: 3px 0;
+  border-bottom: 1px dashed #eee0bd;
+}
+.harvest-row .sold { margin-left: auto; font-size: 11px; color: #8a7a5a; }
+#log div { padding: 2px 0; line-height: 1.35; }
+
+/* ---------- footer ---------- */
+footer {
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 16px;
+  font-size: 12px;
+  color: #8a7a5a;
+  background: #efe6cd;
+}
+
+/* ---------- overlays ---------- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(40, 30, 10, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+.overlay.hidden { display: none; }
+.card {
+  background: #fffdf6;
+  border-radius: 14px;
+  padding: 22px 26px;
+  max-width: 520px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+}
+.card h2 { font-size: 19px; margin-bottom: 10px; }
+.card p { font-size: 14px; line-height: 1.5; }
+.card ul { font-size: 14px; line-height: 1.7; padding-left: 20px; }
+.card ol { font-size: 14px; line-height: 1.65; padding-left: 20px; }
+.card ol li { margin-bottom: 6px; }
+.card button { margin-top: 12px; font-size: 15px; padding: 10px 18px; }
